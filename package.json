@@ -1,0 +1,9 @@
+{
+  "name": "joke-generator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nick’s Joke Generator (static HTML/CSS/JS)",
+  "scripts": {
+    "dev": "npx --yes serve . -l 5173"
+  }
+}

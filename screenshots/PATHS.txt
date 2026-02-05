@@ -1,0 +1,4 @@
+Desktop (main): C:\Users\katsa\.openclaw\media\browser\e6cc376f-4317-49a7-b17c-ef3360d04c44.png
+Mobile (main):  C:\Users\katsa\.openclaw\media\browser\8d3f9a0e-cc5f-4fe9-81bd-8c8a7ef7d71d.png
+Mobile (More):  C:\Users\katsa\.openclaw\media\browser\367883ea-fddf-4680-a9a0-5e2c70cda2b7.png
+Mobile (About): C:\Users\katsa\.openclaw\media\browser\ad7782f0-4409-47f9-9423-803c0a33eeae.png

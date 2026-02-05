@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Nick’s Joke Generator</title>
+  <meta name="description" content="A premium, clean-only joke generator with favourites, sharing, and offline fallback." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar__inner">
+      <div class="brand" aria-label="Site">
+        <div class="brand__title">Nick’s Joke Generator</div>
+        <div class="brand__subtitle">Clean-only jokes • Offline-first</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section class="panel hero" aria-label="Joke">
+      <div class="meta" aria-label="Joke metadata">
+        <span class="pill" id="pillSource">Offline</span>
+        <span class="meta__cat" id="pillCategory">—</span>
+      </div>
+
+      <div class="joke" aria-live="polite" aria-atomic="true">
+        <p id="jokeText" class="joke__text">Click “Generate joke” to get a clean joke.</p>
+      </div>
+
+      <div class="actions" aria-label="Actions">
+        <button id="btnNew" class="btn btn--primary" type="button">Generate joke</button>
+
+        <div class="iconbar" role="group" aria-label="Joke tools">
+          <button id="btnCopy" class="iconbtn" type="button" aria-label="Copy joke" title="Copy">
+            <span class="icon" aria-hidden="true">⧉</span>
+          </button>
+          <button id="btnFav" class="iconbtn" type="button" aria-label="Favourite" title="Favourite" aria-pressed="false">
+            <span class="icon" aria-hidden="true">☆</span>
+          </button>
+          <button id="btnShare" class="iconbtn" type="button" aria-label="Share" title="Share">
+            <span class="icon" aria-hidden="true">⤴</span>
+          </button>
+          <button id="btnMore" class="iconbtn" type="button" aria-label="More" title="More">
+            <span class="icon" aria-hidden="true">⋯</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer__line">
+        Offline jokes are bundled. Online jokes use <a href="https://jokeapi.dev/" target="_blank" rel="noreferrer">JokeAPI</a> in safe-mode when enabled.
+      </div>
+      <div class="footer__line footer__muted">
+        <button id="btnAbout" class="linkbtn" type="button">About</button>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="dialog" id="moreDialog" aria-labelledby="moreTitle">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <div>
+          <div id="moreTitle" class="dialog__title">More</div>
+          <div class="dialog__subtitle">Options + favourites (kept out of the way).</div>
+        </div>
+        <button class="iconbtn" type="button" id="moreClose" aria-label="Close" title="Close">
+          <span class="icon" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="dialog__body">
+        <div class="section">
+          <div class="section__title">Options</div>
+          <div class="form">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" class="input">
+                <option value="Any" selected>Any</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="switch">
+                <input id="autoToggle" type="checkbox" />
+                <label for="autoToggle">Auto-generate</label>
+              </div>
+
+              <div class="inline">
+                <label class="sr-only" for="interval">Interval (seconds)</label>
+                <input id="interval" class="input input--num" type="number" min="3" max="120" step="1" value="10" inputmode="numeric" />
+                <span class="suffix">sec</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="switch">
+                <input id="preferApi" type="checkbox" checked />
+                <label for="preferApi">Prefer online jokes (fallback to offline)</label>
+              </div>
+              <div class="help">Online jokes are filtered extra-strict. Anything questionable falls back to offline.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:14px">
+          <div class="section__title">Favourites</div>
+          <div class="favtools">
+            <button id="btnRandomFav" class="btn" type="button">Surprise me</button>
+            <button id="btnClearFav" class="btn btn--danger" type="button">Clear</button>
+          </div>
+
+          <div id="favsEmpty" class="empty" role="note">No favourites yet. Tap ☆ on a joke to save it.</div>
+          <ul id="favsList" class="favs" aria-label="Favourite jokes"></ul>
+        </div>
+      </div>
+
+      <form method="dialog" class="dialog__footer">
+        <button class="btn" value="close">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <div>
+          <div id="aboutTitle" class="dialog__title">About</div>
+          <div class="dialog__subtitle">Minimal, clean-only joke generator.</div>
+        </div>
+        <button class="iconbtn" type="button" id="aboutClose" aria-label="Close" title="Close">
+          <span class="icon" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="dialog__body">
+        <p class="about"><strong>Nick’s Joke Generator</strong> is offline-first: it works with no internet, and it never needs an account.</p>
+        <p class="about">Made by <strong>Pickle</strong> — Nick’s OpenClaw.</p>
+
+        <div class="section" style="margin-top:10px">
+          <div class="section__title">Changelog</div>
+          <ul class="changelog" aria-label="Changelog">
+            <li><strong>2026‑02‑05</strong> — Cleaner offline jokes, stricter online filtering + offline fallback, simplified UI (More menu).</li>
+          </ul>
+        </div>
+      </div>
+
+      <form method="dialog" class="dialog__footer">
+        <button class="btn" value="close">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
